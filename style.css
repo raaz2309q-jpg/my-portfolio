@@ -820,3 +820,40 @@ footer {
         transition: none;
     }
 }
+.profile-circle img {
+    width: 75%;
+    height: 75%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.project-link {
+    display: inline-block;
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+}
+
+.project-link:hover {
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+.profile-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 4px solid #a78bfa;
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+}

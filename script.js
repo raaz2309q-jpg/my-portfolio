@@ -94,3 +94,45 @@ if (contactForm) {
         }
     });
 }
+// TYPING ANIMATION
+const typingText = document.getElementById("typing-text");
+
+if (typingText) {
+    const roles = [
+        "Full Stack Developer",
+        "Web Developer",
+        "Frontend Developer",
+        "Backend Developer"
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeEffect() {
+        const currentRole = roles[roleIndex];
+
+        typingText.textContent = currentRole.substring(0, charIndex);
+
+        if (!isDeleting && charIndex < currentRole.length) {
+            charIndex++;
+            setTimeout(typeEffect, 50);
+        } 
+        else if (isDeleting && charIndex > 0) {
+            charIndex--;
+            setTimeout(typeEffect, 25);
+        } 
+        else {
+            isDeleting = !isDeleting;
+
+            if (!isDeleting) {
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeEffect, 100);
+            } else {
+                setTimeout(typeEffect, 500);
+            }
+        }
+    }
+
+    typeEffect();
+}

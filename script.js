@@ -1,4 +1,9 @@
 
+// EMAILJS INITIALIZATION
+emailjs.init({
+    publicKey: "e0MFKLP0DCaby-Hx_"
+});
+
 // MOBILE NAVIGATION
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -46,11 +51,11 @@ if ("IntersectionObserver" in window) {
     });
 }
 
-// CONTACT FORM BASIC VALIDATION
+// REAL-TIME CONTACT FORM
 const contactForm = document.querySelector(".contact-form-box form");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         if (!contactForm.checkValidity()) {
@@ -58,6 +63,34 @@ if (contactForm) {
             return;
         }
 
-        alert("Your form is ready! Email service will be connected soon.");
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalText = submitButton.textContent;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            await emailjs.sendForm(
+                "service_3xjljee",
+                "template_3xw0jyk",
+                contactForm
+            );
+
+            alert("Message sent successfully! Thank you for contacting me.");
+
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("EmailJS Error:", error);
+
+            alert("Message could not be sent. Please try again later.");
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+        }
     });
 }
